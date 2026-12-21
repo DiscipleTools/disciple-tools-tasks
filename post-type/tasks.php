@@ -353,8 +353,19 @@ class Disciple_Tools_Tasks_Base {
         if ( $post_type !== $this->post_type ){
             return;
         }
-        $value = $initial_fields['assigned_contact']['values'][0]['value'] ?? null;
-        if ( empty( $value ) && empty( $initial_fields['assigned_contact']['values'][0]['delete'] ) ){
+        $added = [];
+        foreach ( $initial_fields['assigned_contact']['values'] ?? [] as $entry ){
+            if ( !empty( $entry['value'] ) && empty( $entry['delete'] ) ){
+                $added[] = (int) $entry['value'];
+            }
+        }
+        if ( empty( $added ) ){
+            return;
+        }
+        $task = DT_Posts::get_post( $post_type, $post_id, true, false );
+        $connected = is_wp_error( $task ) ? [] : array_map( 'intval', array_column( $task['assigned_contact'] ?? [], 'ID' ) );
+        $value = current( array_intersect( $added, $connected ) );
+        if ( empty( $value ) ){
             return;
         }
         $user_id = get_post_meta( $value, 'corresponds_to_user', true );
