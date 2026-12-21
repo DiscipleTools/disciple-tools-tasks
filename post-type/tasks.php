@@ -400,6 +400,9 @@ class Disciple_Tools_Tasks_Base {
     }
 
     private function check_linked_record( $post_type, $post_id, $initial_fields ){
+        if ( $post_type !== $this->post_type ){
+            return;
+        }
         $task = DT_Posts::get_post( $post_type, $post_id, true, false );
         if ( empty( $task['record_link'] ) ){
             foreach ( $task as $key => $value ){
