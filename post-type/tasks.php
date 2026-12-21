@@ -329,7 +329,7 @@ class Disciple_Tools_Tasks_Base {
         $post_title = isset( $post->post_title ) ? sanitize_text_field( $post->post_title ) : '';
         $notification_note = $notification['notification_note']; // $notification_note is expected to contain HTML
         if ( $html ){
-            $link = '<a href="' . home_url( '/tasks' ) . '/' . $object_id . '">' . $post_title . '</a>';
+            $link = '<a href="' . esc_url( home_url( '/tasks' ) . '/' . $object_id ) . '">' . esc_html( $post_title ) . '</a>';
         } else {
             $link = home_url( '/tasks' ) . '/' . $object_id;
         }
@@ -340,7 +340,7 @@ class Disciple_Tools_Tasks_Base {
             $notification_note .= "\r\n";
             //link to record
             if ( $html ){
-                $record_link = '<a href="' . $linked_record['permalink'] . '">' . $linked_record['post_title'] . '</a>';
+                $record_link = '<a href="' . esc_url( $linked_record['permalink'] ) . '">' . esc_html( $linked_record['post_title'] ) . '</a>';
                 $notification_note .= sprintf( esc_html_x( 'On record: %1$s', 'On Record: contact1.', 'disciple_tools' ), $record_link );
             } else {
                 $notification_note .= sprintf( esc_html_x( 'On record: %1$s', 'On Record: contact1.', 'disciple_tools' ), $linked_record['permalink'] );
