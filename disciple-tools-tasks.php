@@ -30,7 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return object|bool
  */
 function disciple_tools_tasks() {
-    $disciple_tools_tasks_required_dt_theme_version = '1.19';
+    $disciple_tools_tasks_required_dt_theme_version = '1.83.9';
     $wp_theme = wp_get_theme();
     $version = $wp_theme->version;
 
