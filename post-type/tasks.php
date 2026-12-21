@@ -205,8 +205,8 @@ class Disciple_Tools_Tasks_Base {
     public function dt_record_notifications_section( $post_type, $dt_post ){
         if ( isset( $dt_post['dt_tasks'] ) ): ?>
             <?php foreach ( $dt_post['dt_tasks'] as $connected_task ) :
-                $task = DT_Posts::get_post( 'tasks', $connected_task['ID'], true, false );
-                if ( $task['status']['key'] !== 'todo' ){
+                $task = DT_Posts::get_post( 'tasks', $connected_task['ID'], true, true );
+                if ( is_wp_error( $task ) || ( $task['status']['key'] ?? '' ) !== 'todo' ){
                     continue;
                 }
                 ?>
