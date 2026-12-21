@@ -1,190 +1,72 @@
-# Copyright (C) 2022 
+# Copyright (C) 2026 
 # This file is distributed under the same license as the Disciple.Tools - Tasks plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Disciple.Tools - Tasks 0.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/disciple-tools-tasks\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-10-27T10:12:56+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.7.1\n"
+"POT-Creation-Date: 2026-12-21T10:51:24+00:00\n"
+"Project-Id-Version: Disciple.Tools - Tasks 2026.12.21\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/disciple-tools-tasks\n"
 "X-Domain: disciple-tools-tasks\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
-#: charts/one-page-chart-template.php:68
-msgid "Sample API Call"
+#: post-type/tasks.php:55
+#: post-type/tasks.php:78
+msgid "Task"
 msgstr ""
 
-#: magic-link/magic-link-map.php:99
-#: magic-link/magic-link-non-object.php:117
-#: magic-link/magic-link-user-app.php:167
-#: magic-link/post-type-magic-link/magic-link-post-type.php:102
-msgid "Add Magic"
+#: post-type/tasks.php:56
+#: post-type/tasks.php:79
+#: tile/custom-tile.php:32
+msgid "Tasks"
 msgstr ""
 
-#: magic-link/post-type-magic-link/magic-link-post-type.php:128
-msgid "Magic Url"
-msgstr ""
-
-#: post-type/loader.php:22
-#: post-type/module-base.php:63
-#: post-type/module-base.php:79
-msgid "Starter"
-msgstr ""
-
-#: post-type/loader.php:27
-msgid "Default starter functionality"
-msgstr ""
-
-#: post-type/module-base.php:64
-#: post-type/module-base.php:80
-msgid "Starters"
-msgstr ""
-
-#: post-type/module-base.php:95
-msgid "Multiplier"
-msgstr ""
-
-#: post-type/module-base.php:137
+#: post-type/tasks.php:114
 msgid "Status"
 msgstr ""
 
-#: post-type/module-base.php:138
+#: post-type/tasks.php:115
 msgid "Set the current status."
 msgstr ""
 
-#: post-type/module-base.php:142
-msgid "Inactive"
+#: post-type/tasks.php:119
+msgid "Todo"
 msgstr ""
 
-#: post-type/module-base.php:143
-msgid "No longer active."
+#: post-type/tasks.php:123
+msgid "Done"
 msgstr ""
 
-#: post-type/module-base.php:147
-msgid "Active"
+#: post-type/tasks.php:134
+msgid "Assigned Contact"
 msgstr ""
 
-#: post-type/module-base.php:148
-msgid "Is active."
+#: post-type/tasks.php:143
+msgid "Record Link"
 msgstr ""
 
-#: post-type/module-base.php:158
-msgid "Assigned To"
+#: post-type/tasks.php:144
+msgid "Link to the record this task is related to."
 msgstr ""
 
-#: post-type/module-base.php:159
-msgid "Select the main person who is responsible for reporting on this record."
+#: post-type/tasks.php:152
+msgid "Linked Comment"
 msgstr ""
 
-#: post-type/module-base.php:173
-msgid "Start Date"
-msgstr ""
-
-#: post-type/module-base.php:181
-msgid "End Date"
-msgstr ""
-
-#: post-type/module-base.php:189
-msgid "Multi-Select"
-msgstr ""
-
-#: post-type/module-base.php:190
-msgid "Multi Select Field"
-msgstr ""
-
-#: post-type/module-base.php:194
-msgid "Item 1"
-msgstr ""
-
-#: post-type/module-base.php:195
-msgid "Item 1."
-msgstr ""
-
-#: post-type/module-base.php:198
-msgid "Item 2"
-msgstr ""
-
-#: post-type/module-base.php:199
-msgid "Item 2."
-msgstr ""
-
-#: post-type/module-base.php:202
-msgid "Item 3"
-msgstr ""
-
-#: post-type/module-base.php:203
-msgid "Item 3."
-msgstr ""
-
-#: post-type/module-base.php:217
-#: post-type/module-base.php:226
-msgid "Locations"
-msgstr ""
-
-#: post-type/module-base.php:218
-msgid "The general location where this contact is located."
-msgstr ""
-
-#: post-type/module-base.php:227
-msgid "The general location where this record is located."
-msgstr ""
-
-#: post-type/module-base.php:235
-msgid "Address"
-msgstr ""
-
-#: post-type/module-base.php:258
-msgid "Parents"
-msgstr ""
-
-#: post-type/module-base.php:269
-msgid "Peers"
-msgstr ""
-
-#: post-type/module-base.php:280
-msgid "Children"
-msgstr ""
-
-#: post-type/module-base.php:297
-msgid "People Groups"
-msgstr ""
-
-#: post-type/module-base.php:298
-msgid "The people groups connected to this record."
-msgstr ""
-
-#: post-type/module-base.php:308
-msgid "Contacts"
-msgstr ""
-
-#: post-type/module-base.php:365
+#: post-type/tasks.php:273
 msgid "Connections"
 msgstr ""
 
-#: post-type/module-base.php:366
+#: post-type/tasks.php:274
 msgid "Other"
 msgstr ""
 
-#: post-type/module-base.php:383
-msgid "Custom Section Contact"
-msgstr ""
-
-#: post-type/module-base.php:539
-msgid "Assigned to me"
-msgstr ""
-
-#: post-type/module-base.php:547
-#: post-type/module-base.php:604
-#: post-type/module-base.php:612
-msgid "All"
-msgstr ""
-
-#: tile/custom-tile.php:32
-msgid "Tasks"
+#: post-type/tasks.php:470
+msgid "My Tasks"
 msgstr ""
 
 #: tile/custom-tile.php:33
@@ -282,17 +164,17 @@ msgstr ""
 msgid "Boolean"
 msgstr ""
 
-#: tile/settings-tile.php:43
-#: tile/settings-tile.php:61
+#: tile/profile-settings-tile.php:43
+#: tile/profile-settings-tile.php:61
 msgid "Custom Settings Section"
 msgstr ""
 
-#: tile/settings-tile.php:77
+#: tile/profile-settings-tile.php:77
 msgctxt "Optional Documentation"
 msgid "Custom Settings Section"
 msgstr ""
 
-#: tile/settings-tile.php:78
+#: tile/profile-settings-tile.php:78
 msgctxt "Optional Documentation"
 msgid "Add your own help information into this modal."
 msgstr ""
