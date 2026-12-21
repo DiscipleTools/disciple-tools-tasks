@@ -143,7 +143,7 @@ class Disciple_Tools_Tasks_Tab_General {
         $my_plugin_option = get_option( $token . '_my_plugin_option' );
         ?>
         <form method="post">
-            <?php wp_nonce_field( 'dt_admin_form', 'dt_admin_form_nonce' ) ?>
+            <?php wp_nonce_field( 'disciple_tools_tasks_admin_form', 'dt_admin_form_nonce' ) ?>
             <table class="widefat striped">
                 <thead>
                 <tr>
@@ -175,7 +175,7 @@ class Disciple_Tools_Tasks_Tab_General {
 
     public function process_form_fields( $token ){
         if ( isset( $_POST['dt_admin_form_nonce'] ) &&
-            wp_verify_nonce( sanitize_key( wp_unslash( $_POST['dt_admin_form_nonce'] ) ), 'dt_admin_form' ) ) {
+            wp_verify_nonce( sanitize_key( wp_unslash( $_POST['dt_admin_form_nonce'] ) ), 'disciple_tools_tasks_admin_form' ) ) {
 
             $post_vars = dt_recursive_sanitize_array( $_POST );
 

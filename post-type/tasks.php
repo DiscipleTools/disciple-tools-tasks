@@ -205,8 +205,8 @@ class Disciple_Tools_Tasks_Base {
     public function dt_record_notifications_section( $post_type, $dt_post ){
         if ( isset( $dt_post['dt_tasks'] ) ): ?>
             <?php foreach ( $dt_post['dt_tasks'] as $connected_task ) :
-                $task = DT_Posts::get_post( 'tasks', $connected_task['ID'], true, false );
-                if ( $task['status']['key'] !== 'todo' ){
+                $task = DT_Posts::get_post( 'tasks', $connected_task['ID'], true, true );
+                if ( is_wp_error( $task ) || ( $task['status']['key'] ?? '' ) !== 'todo' ){
                     continue;
                 }
                 ?>
@@ -329,7 +329,7 @@ class Disciple_Tools_Tasks_Base {
         $post_title = isset( $post->post_title ) ? sanitize_text_field( $post->post_title ) : '';
         $notification_note = $notification['notification_note']; // $notification_note is expected to contain HTML
         if ( $html ){
-            $link = '<a href="' . home_url( '/tasks' ) . '/' . $object_id . '">' . $post_title . '</a>';
+            $link = '<a href="' . esc_url( home_url( '/tasks' ) . '/' . $object_id ) . '">' . esc_html( $post_title ) . '</a>';
         } else {
             $link = home_url( '/tasks' ) . '/' . $object_id;
         }
@@ -340,7 +340,7 @@ class Disciple_Tools_Tasks_Base {
             $notification_note .= "\r\n";
             //link to record
             if ( $html ){
-                $record_link = '<a href="' . $linked_record['permalink'] . '">' . $linked_record['post_title'] . '</a>';
+                $record_link = '<a href="' . esc_url( $linked_record['permalink'] ) . '">' . esc_html( $linked_record['post_title'] ) . '</a>';
                 $notification_note .= sprintf( esc_html_x( 'On record: %1$s', 'On Record: contact1.', 'disciple_tools' ), $record_link );
             } else {
                 $notification_note .= sprintf( esc_html_x( 'On record: %1$s', 'On Record: contact1.', 'disciple_tools' ), $linked_record['permalink'] );
@@ -353,8 +353,19 @@ class Disciple_Tools_Tasks_Base {
         if ( $post_type !== $this->post_type ){
             return;
         }
-        $value = $initial_fields['assigned_contact']['values'][0]['value'] ?? null;
-        if ( empty( $value ) && empty( $initial_fields['assigned_contact']['values'][0]['delete'] ) ){
+        $added = [];
+        foreach ( $initial_fields['assigned_contact']['values'] ?? [] as $entry ){
+            if ( !empty( $entry['value'] ) && empty( $entry['delete'] ) ){
+                $added[] = (int) $entry['value'];
+            }
+        }
+        if ( empty( $added ) ){
+            return;
+        }
+        $task = DT_Posts::get_post( $post_type, $post_id, true, false );
+        $connected = is_wp_error( $task ) ? [] : array_map( 'intval', array_column( $task['assigned_contact'] ?? [], 'ID' ) );
+        $value = current( array_intersect( $added, $connected ) );
+        if ( empty( $value ) ){
             return;
         }
         $user_id = get_post_meta( $value, 'corresponds_to_user', true );
@@ -389,6 +400,9 @@ class Disciple_Tools_Tasks_Base {
     }
 
     private function check_linked_record( $post_type, $post_id, $initial_fields ){
+        if ( $post_type !== $this->post_type ){
+            return;
+        }
         $task = DT_Posts::get_post( $post_type, $post_id, true, false );
         if ( empty( $task['record_link'] ) ){
             foreach ( $task as $key => $value ){

@@ -44,7 +44,7 @@ class DT_Tasks_Tile extends DT_Dashboard_Tile
         <div class="tile-body" style="overflow-y: scroll">
             <strong>My Tasks</strong>
             <?php foreach ( array_slice( $my_tasks['posts'], 0, 8 ) as $c ) :
-                $record_link = $c['record_link'] ?? $c['permalink'];
+                $record_link = $this->record_link( $c );
                 ?>
                 <div class="tile-row">
                     <a href="<?php echo esc_url( $record_link ) ?>">
@@ -59,7 +59,7 @@ class DT_Tasks_Tile extends DT_Dashboard_Tile
             <br>
             <strong>Nobody Tasks</strong>
             <?php foreach ( array_slice( $nobody_tasks['posts'], 0, 8 ) as $c ) :
-                $record_link = $c['record_link'] ?? $c['permalink'];
+                $record_link = $this->record_link( $c );
                 ?>
                 <div class="tile-row">
                     <a href="<?php echo esc_url( $record_link ) ?>">
@@ -69,6 +69,14 @@ class DT_Tasks_Tile extends DT_Dashboard_Tile
             <?php endforeach;?>
         </div>
         <?php
+    }
+
+    private function record_link( $task ) {
+        $record_link = $task['record_link'] ?? '';
+        if ( empty( $record_link ) || wp_parse_url( $record_link, PHP_URL_HOST ) !== wp_parse_url( home_url(), PHP_URL_HOST ) ) {
+            return $task['permalink'];
+        }
+        return $record_link;
     }
 }
 
