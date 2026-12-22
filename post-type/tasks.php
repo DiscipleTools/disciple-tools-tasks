@@ -289,7 +289,7 @@ class Disciple_Tools_Tasks_Base {
 
     public function create_task_for_webform( $post_type, $post_id, $initial_fields ){
         if ( $post_type === 'contacts' ){
-            if ( isset( $initial_fields['notes'] ) && str_contains( $initial_fields['notes'][0], 'Source Form' ) ){
+            if ( isset( $initial_fields['notes'][0] ) && str_contains( $initial_fields['notes'][0], 'Source Form' ) ){
                 global $wpdb;
                 $post_comments = DT_Posts::get_post_comments( 'contacts', $post_id, false );
                 //find the created comment
@@ -325,6 +325,9 @@ class Disciple_Tools_Tasks_Base {
         }
         $object_id = $notification['post_id'];
         $post = get_post( $object_id );
+        if ( !$post ){
+            return $note;
+        }
         $task = DT_Posts::get_post( $post->post_type, $object_id, true, false );
         $post_title = isset( $post->post_title ) ? sanitize_text_field( $post->post_title ) : '';
         $notification_note = $notification['notification_note']; // $notification_note is expected to contain HTML
